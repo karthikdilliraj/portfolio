@@ -1,142 +1,212 @@
-import { motion } from 'framer-motion';
-import { ArrowDown, Mail } from 'lucide-react';
-
-const GithubIcon = () => (
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-  </svg>
-);
-
-const LinkedinIcon = () => (
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-  </svg>
-);
-import { personal } from '../data/portfolio';
+import { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence, animate, useInView } from 'framer-motion';
+import { ArrowDown, ArrowUpRight, Download, Mail, MapPin } from 'lucide-react';
+import { personal, stats } from '../data/portfolio';
+import { GithubIcon, LinkedinIcon } from './ui/icons';
+import HeroVisual from './HeroVisual';
 
 const container = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: { staggerChildren: 0.15, delayChildren: 0.3 },
+    transition: { staggerChildren: 0.09, delayChildren: 0.15 },
   },
 };
 
 const item = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' as const } },
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const } },
 };
 
+function Counter({ value, suffix }: { value: number; suffix: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    const controls = animate(0, value, {
+      duration: 1.5,
+      ease: 'easeOut',
+      onUpdate: (latest) => setDisplay(Math.round(latest)),
+    });
+    return () => controls.stop();
+  }, [inView, value]);
+
+  return (
+    <span ref={ref}>
+      {display}
+      {suffix}
+    </span>
+  );
+}
+
 export default function Hero() {
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setRoleIndex((i) => (i + 1) % personal.roles.length), 2800);
+    return () => window.clearInterval(id);
+  }, []);
+
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6"
+      className="relative flex min-h-[100svh] items-center overflow-hidden px-6 pt-32 pb-20 sm:pt-36"
     >
-      {/* Background glow */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-1/3 left-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-600/10 blur-3xl" />
-        <div className="absolute top-1/2 left-1/4 h-[300px] w-[300px] rounded-full bg-cyan-500/5 blur-3xl" />
-      </div>
+      <div className="relative mx-auto grid w-full max-w-6xl gap-16 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-10">
+        <motion.div variants={container} initial="hidden" animate="show" className="max-w-2xl">
+          <motion.div variants={item} className="mb-6 flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              {personal.availability}
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--text-subtle)]">
+              <MapPin size={11} />
+              {personal.location}
+            </span>
+          </motion.div>
 
-      {/* Grid pattern */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            'linear-gradient(#6366f1 1px, transparent 1px), linear-gradient(90deg, #6366f1 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
-        }}
-      />
-
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="relative max-w-4xl text-center"
-      >
-        <motion.div variants={item} className="mb-4">
-          <span className="inline-flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 px-4 py-1.5 text-sm font-medium text-teal-700 dark:text-teal-300">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-teal-400" />
-            Available for opportunities
-          </span>
-        </motion.div>
-
-        <motion.h1
-          variants={item}
-          className="mb-4 text-5xl leading-tight font-bold tracking-tight text-[var(--text)] sm:text-7xl"
-        >
-          Hi, I'm{' '}
-          <span className="bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent">
-            Karthik
-          </span>
-        </motion.h1>
-
-        <motion.p
-          variants={item}
-          className="mb-6 text-xl font-medium text-[var(--text-muted)] sm:text-2xl"
-        >
-          {personal.title}
-        </motion.p>
-
-        <motion.p
-          variants={item}
-          className="mx-auto mb-10 max-w-2xl text-base leading-relaxed text-[var(--text-subtle)] sm:text-lg"
-        >
-          {personal.summary}
-        </motion.p>
-
-        <motion.div variants={item} className="flex flex-wrap items-center justify-center gap-4">
-          <motion.a
-            href="#projects"
-            className="rounded-xl bg-teal-600 px-6 py-3 font-semibold text-white transition-colors duration-200 hover:bg-teal-500"
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.95 }}
+          <motion.p
+            variants={item}
+            className="mb-3 font-mono text-xs tracking-[0.24em] text-[var(--text-subtle)] uppercase"
           >
-            View Projects
-          </motion.a>
-          <motion.a
-            href="mailto:karthikshaik@gmail.com"
-            className="rounded-xl border border-[var(--border)] px-6 py-3 font-semibold text-[var(--text-muted)] transition-all duration-200 hover:border-teal-500/50 hover:text-[var(--text)]"
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            Get In Touch
-          </motion.a>
-        </motion.div>
+            Hello, I&apos;m
+          </motion.p>
 
-        <motion.div variants={item} className="mt-10 flex items-center justify-center gap-5">
-          {[
-            { Icon: GithubIcon, href: personal.github, label: 'GitHub' },
-            { Icon: LinkedinIcon, href: personal.linkedin, label: 'LinkedIn' },
-            { Icon: Mail, href: `mailto:${personal.email}`, label: 'Email' },
-          ].map(({ Icon, href, label }) => (
+          <motion.h1
+            variants={item}
+            className="text-[2.85rem] leading-[0.98] font-semibold tracking-[-0.04em] text-balance text-[var(--text)] sm:text-7xl lg:text-[4.6rem]"
+          >
+            {personal.firstName}
+            <br />
+            <span className="text-gradient">{personal.lastName}</span>
+          </motion.h1>
+
+          <motion.p
+            variants={item}
+            className="mt-5 flex min-h-[2rem] flex-wrap items-baseline gap-x-2 text-lg font-medium text-[var(--text-muted)] sm:text-xl"
+          >
+            <span>I build</span>
+            <span className="relative inline-flex h-[1.6em] overflow-hidden">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={personal.roles[roleIndex]}
+                  initial={{ y: '100%', opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: '-100%', opacity: 0 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="text-[var(--accent)]"
+                >
+                  {personal.roles[roleIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+          </motion.p>
+
+          <motion.p
+            variants={item}
+            className="mt-6 max-w-xl text-[15px] leading-relaxed text-[var(--text-subtle)] sm:text-base"
+          >
+            {personal.summary}
+          </motion.p>
+
+          <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
             <motion.a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-muted)] transition-all duration-200 hover:border-teal-500/50 hover:text-[var(--text)]"
-              whileHover={{ scale: 1.1, y: -3 }}
-              whileTap={{ scale: 0.95 }}
-              aria-label={label}
+              href="#projects"
+              className="group inline-flex items-center gap-2 rounded-xl bg-[var(--text)] px-5 py-3 text-sm font-semibold text-[var(--bg)] shadow-[0_16px_45px_-22px_rgba(0,0,0,0.7)]"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
             >
-              <Icon size={18} />
+              Explore my work
+              <ArrowUpRight
+                size={16}
+                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </motion.a>
-          ))}
+            <motion.a
+              href="/Karthik_Dilliraj_CV.pdf"
+              download
+              className="group inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--text-muted)] backdrop-blur transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--text)]"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <Download size={15} className="text-[var(--accent)]" />
+              Résumé
+            </motion.a>
+            <motion.a
+              href={`mailto:${personal.email}`}
+              className="inline-flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-medium text-[var(--text-subtle)] transition-colors hover:text-[var(--accent)]"
+              whileHover={{ y: -2 }}
+            >
+              <Mail size={15} />
+              Say hi
+            </motion.a>
+          </motion.div>
+
+          <motion.div variants={item} className="mt-9 flex items-center gap-4">
+            <span className="hidden font-mono text-[10px] tracking-[0.2em] text-[var(--text-faint)] uppercase sm:block">
+              Find me
+            </span>
+            <span className="hidden h-px w-8 bg-[var(--border-strong)] sm:block" />
+            {[
+              { Icon: GithubIcon, href: personal.github, label: 'GitHub' },
+              { Icon: LinkedinIcon, href: personal.linkedin, label: 'LinkedIn' },
+              { Icon: Mail, href: `mailto:${personal.email}`, label: 'Email' },
+            ].map(({ Icon, href, label }) => (
+              <motion.a
+                key={label}
+                href={href}
+                target={href.startsWith('http') ? '_blank' : undefined}
+                rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-subtle)] transition-all duration-200 hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
+                whileHover={{ y: -3 }}
+                whileTap={{ scale: 0.95 }}
+                aria-label={label}
+              >
+                <Icon size={16} />
+              </motion.a>
+            ))}
+          </motion.div>
+
+          <motion.div
+            variants={item}
+            className="mt-10 grid max-w-md grid-cols-3 divide-x divide-[var(--border)] border-t border-[var(--border)] pt-6"
+          >
+            {stats.map((stat) => (
+              <div key={stat.label} className="px-4 first:pl-0 last:pr-0">
+                <p className="text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
+                  <Counter value={stat.value} suffix={stat.suffix} />
+                </p>
+                <p className="mt-1 text-[11px] leading-snug text-[var(--text-subtle)]">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </motion.div>
         </motion.div>
-      </motion.div>
+
+        <HeroVisual />
+      </div>
 
       <motion.a
         href="#about"
-        className="absolute bottom-8 text-[var(--text-faint)] transition-colors hover:text-[var(--text-muted)]"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.5, duration: 0.5 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.6, duration: 0.6 }}
+        className="group absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[var(--text-faint)] transition-colors hover:text-[var(--accent)] sm:flex"
+        aria-label="Scroll to about"
       >
-        <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 1.8 }}>
-          <ArrowDown size={20} />
-        </motion.div>
+        <span className="font-mono text-[9px] tracking-[0.3em] uppercase">Scroll</span>
+        <motion.span
+          animate={{ y: [0, 5, 0] }}
+          transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
+        >
+          <ArrowDown size={16} />
+        </motion.span>
       </motion.a>
     </section>
   );

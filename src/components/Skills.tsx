@@ -1,90 +1,129 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
+import {
+  Boxes,
+  BrainCircuit,
+  Code2,
+  Database,
+  Server,
+  TestTube2,
+  type LucideIcon,
+} from 'lucide-react';
 import { skills } from '../data/portfolio';
+import SectionHeading from './ui/SectionHeading';
+import Reveal from './ui/Reveal';
 
-const categories = [
-  { label: 'Frontend', key: 'frontend' as const, color: 'cyan' },
-  { label: 'Backend', key: 'backend' as const, color: 'teal' },
-  { label: 'Database', key: 'database' as const, color: 'purple' },
-  { label: 'DevOps', key: 'devops' as const, color: 'orange' },
-  { label: 'Other', key: 'other' as const, color: 'green' },
+type SkillKey = keyof typeof skills;
+
+const categories: { key: SkillKey; label: string; note: string; Icon: LucideIcon }[] = [
+  { key: 'languages', label: 'Languages', note: 'Day-to-day', Icon: Code2 },
+  { key: 'ml', label: 'ML & Data', note: 'Applied AI', Icon: BrainCircuit },
+  { key: 'backend', label: 'Backend & APIs', note: 'Services at scale', Icon: Server },
+  { key: 'database', label: 'Databases', note: 'SQL & NoSQL', Icon: Database },
+  { key: 'devops', label: 'DevOps', note: 'Ship & operate', Icon: Boxes },
+  { key: 'testing', label: 'Testing & Quality', note: 'Confidence to release', Icon: TestTube2 },
 ];
 
-const colorMap: Record<string, string> = {
-  cyan: 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border-cyan-500/30 hover:bg-cyan-500/20',
-  teal: 'bg-teal-500/10 text-teal-700 dark:text-teal-300 border-teal-500/30 hover:bg-teal-500/20',
-  purple: 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/30 hover:bg-purple-500/20',
-  orange: 'bg-orange-500/10 text-orange-700 dark:text-orange-300 border-orange-500/30 hover:bg-orange-500/20',
-  green: 'bg-green-500/10 text-green-700 dark:text-green-300 border-green-500/30 hover:bg-green-500/20',
-};
-
-const headerColorMap: Record<string, string> = {
-  cyan: 'text-cyan-700 dark:text-cyan-400',
-  teal: 'text-teal-700 dark:text-teal-400',
-  purple: 'text-purple-700 dark:text-purple-400',
-  orange: 'text-orange-700 dark:text-orange-400',
-  green: 'text-green-700 dark:text-green-400',
-};
-
-function SkillCard({ cat, index }: { cat: (typeof categories)[0]; index: number }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-60px' });
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 30 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay: index * 0.08, ease: 'easeOut' }}
-      className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6"
-    >
-      <h3
-        className={`mb-4 text-sm font-semibold tracking-wider uppercase ${headerColorMap[cat.color]}`}
-      >
-        {cat.label}
-      </h3>
-      <div className="flex flex-wrap gap-2">
-        {skills[cat.key].map((skill, si) => (
-          <motion.span
-            key={skill}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={inView ? { opacity: 1, scale: 1 } : {}}
-            transition={{ delay: index * 0.08 + si * 0.04, duration: 0.3 }}
-            className={`cursor-default rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-200 ${colorMap[cat.color]}`}
-          >
-            {skill}
-          </motion.span>
-        ))}
-      </div>
-    </motion.div>
-  );
-}
+const marqueeItems = Array.from(new Set(Object.values(skills).flat()));
 
 export default function Skills() {
-  const headerRef = useRef(null);
-  const headerInView = useInView(headerRef, { once: true, margin: '-80px' });
-
   return (
-    <section id="skills" className="px-6 py-24">
-      <div className="mx-auto max-w-6xl">
-        <motion.div
-          ref={headerRef}
-          initial={{ opacity: 0, y: 30 }}
-          animate={headerInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="mb-16 text-center"
-        >
-          <span className="text-sm font-semibold tracking-widest text-teal-600 dark:text-teal-400 uppercase">
-            Expertise
-          </span>
-          <h2 className="mt-2 text-4xl font-bold text-[var(--text)]">Skills & Technologies</h2>
-        </motion.div>
+    <section id="skills" className="relative overflow-hidden py-24 sm:py-28">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionHeading
+          eyebrow="Toolbox"
+          title={
+            <>
+              The stack behind the <span className="text-gradient">work</span>.
+            </>
+          }
+          description="A pragmatic mix of languages, ML tooling, and platform engineering — chosen for what a problem actually needs."
+        />
+      </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((cat, i) => (
-            <SkillCard key={cat.key} cat={cat} index={i} />
+      <Reveal delay={0.1} className="mt-12">
+        <div className="marquee-mask border-y border-[var(--border)] bg-[var(--surface)] py-4">
+          <div className="marquee-track items-center gap-8">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="flex items-center gap-8" aria-hidden={copy === 1}>
+                {marqueeItems.map((tech) => (
+                  <span key={tech} className="flex items-center gap-8 whitespace-nowrap">
+                    <span className="font-mono text-xs tracking-wide text-[var(--text-subtle)]">
+                      {tech}
+                    </span>
+                    <span className="h-1 w-1 rounded-full bg-[var(--accent)]/50" />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </Reveal>
+
+      <div className="mx-auto mt-12 max-w-6xl px-6">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {categories.map(({ key, label, note, Icon }, index) => (
+            <Reveal key={key} delay={index * 0.05} className="h-full">
+              <motion.div
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.25 }}
+                className="card card-glow h-full rounded-2xl p-5 sm:p-6"
+              >
+                <div className="mb-5 flex items-start justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--accent)]/20 bg-[var(--accent-soft)] text-[var(--accent)]">
+                      <Icon size={16} />
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-semibold text-[var(--text)]">{label}</h3>
+                      <p className="text-[11px] text-[var(--text-subtle)]">{note}</p>
+                    </div>
+                  </div>
+                  <span className="font-mono text-[10px] text-[var(--text-faint)]">
+                    {String(skills[key].length).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {skills[key].map((skill, si) => (
+                    <motion.span
+                      key={skill}
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: si * 0.03, duration: 0.3 }}
+                      className="rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)] transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--accent)]"
+                    >
+                      {skill}
+                    </motion.span>
+                  ))}
+                </div>
+              </motion.div>
+            </Reveal>
           ))}
         </div>
+
+        <Reveal delay={0.15}>
+          <div className="mt-4 grid gap-4 sm:grid-cols-[1.4fr_1fr]">
+            <div className="card rounded-2xl p-6">
+              <p className="font-mono text-[10px] tracking-[0.2em] text-[var(--text-subtle)] uppercase">
+                Right now
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                Training and integrating CNN anomaly models, benchmarking across NVIDIA (CUDA) and
+                Apple Silicon, and prototyping vision-language and segmentation models for
+                inspection.
+              </p>
+            </div>
+            <div className="card card-sheen relative overflow-hidden rounded-2xl p-6">
+              <p className="font-mono text-[10px] tracking-[0.2em] text-[var(--text-subtle)] uppercase">
+                Also comfortable with
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                Java · Spring Boot · Vue 3 · Oracle · IAM · Sentry · ApexCharts · Agile delivery
+              </p>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

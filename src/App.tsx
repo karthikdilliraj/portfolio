@@ -1,4 +1,6 @@
 import './index.css';
+import Backdrop from './components/Backdrop';
+import ScrollProgress from './components/ScrollProgress';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -10,9 +12,11 @@ import Footer from './components/Footer';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[var(--bg)]">
+    <div className="relative min-h-screen bg-[var(--bg)]">
+      <Backdrop />
+      <ScrollProgress />
       <Nav />
-      <main>
+      <main className="relative z-10">
         <Hero />
         <About />
         <Projects />
@@ -20,7 +24,9 @@ export default function App() {
         <Skills />
         <Contact />
       </main>
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   );
 }

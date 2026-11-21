@@ -1,149 +1,183 @@
-import { useState, useRef } from 'react';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { projects } from '../data/portfolio';
-
-const categories = ['All', 'Full Stack', 'Frontend'];
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { projectCategories, projects } from '../data/portfolio';
+import SectionHeading from './ui/SectionHeading';
+import Reveal from './ui/Reveal';
 
 const techColors: Record<string, string> = {
-  React: 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border-cyan-500/30',
-  'Vue 3': 'bg-green-500/10 text-green-700 dark:text-green-300 border-green-500/30',
-  Vue: 'bg-green-500/10 text-green-700 dark:text-green-300 border-green-500/30',
-  TypeScript: 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/30',
-  'Node.js': 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
-  Java: 'bg-orange-500/10 text-orange-700 dark:text-orange-300 border-orange-500/30',
-  'Spring Boot': 'bg-green-600/10 text-green-700 dark:text-green-400 border-green-600/30',
-  PostgreSQL: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/30',
-  Redis: 'bg-red-500/10 text-red-700 dark:text-red-300 border-red-500/30',
-  Docker: 'bg-blue-600/10 text-blue-700 dark:text-blue-300 border-blue-600/30',
-  'Tailwind CSS': 'bg-teal-500/10 text-teal-700 dark:text-teal-300 border-teal-500/30',
-  'Framer Motion': 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/30',
-  Express: 'bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/30',
-  default: 'bg-teal-500/10 text-teal-700 dark:text-teal-300 border-teal-500/30',
+  Python: 'border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-300',
+  PyTorch: 'border-orange-500/25 bg-orange-500/10 text-orange-700 dark:text-orange-300',
+  anomalib: 'border-rose-500/25 bg-rose-500/10 text-rose-700 dark:text-rose-300',
+  'C#/.NET': 'border-violet-500/25 bg-violet-500/10 text-violet-700 dark:text-violet-300',
+  CUDA: 'border-lime-500/25 bg-lime-500/10 text-lime-700 dark:text-lime-300',
+  React: 'border-cyan-500/25 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300',
+  'Vue 3': 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+  TypeScript: 'border-blue-500/25 bg-blue-500/10 text-blue-700 dark:text-blue-300',
+  'Node.js': 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+  GraphQL: 'border-pink-500/25 bg-pink-500/10 text-pink-700 dark:text-pink-300',
+  PostgreSQL: 'border-sky-500/25 bg-sky-500/10 text-sky-700 dark:text-sky-300',
+  Redis: 'border-red-500/25 bg-red-500/10 text-red-700 dark:text-red-300',
+  Docker: 'border-blue-600/25 bg-blue-600/10 text-blue-700 dark:text-blue-300',
+  'Tailwind CSS': 'border-teal-500/25 bg-teal-500/10 text-teal-700 dark:text-teal-300',
+  'Framer Motion': 'border-purple-500/25 bg-purple-500/10 text-purple-700 dark:text-purple-300',
 };
 
-function getTechColor(tech: string) {
-  return techColors[tech] ?? techColors.default;
-}
-
-function ProjectCard({ project, index }: { project: (typeof projects)[0]; index: number }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-60px' });
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 40 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay: index * 0.07, ease: 'easeOut' }}
-      className="group relative"
-    >
-      <motion.div
-        className="flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-all duration-300 hover:border-teal-500/40"
-        whileHover={{ y: -4 }}
-        transition={{ duration: 0.2 }}
-      >
-        {project.featured && (
-          <span className="absolute top-4 right-4 rounded-full border border-teal-500/40 bg-teal-500/15 px-2 py-0.5 text-xs font-medium text-teal-700 dark:text-teal-300">
-            Featured
-          </span>
-        )}
-
-        <div className="mb-4">
-          <span className="text-xs font-semibold tracking-wider text-[var(--text-subtle)] uppercase">
-            {project.category}
-          </span>
-          <h3 className="mt-1 mb-2 text-xl font-bold text-[var(--text)] transition-colors duration-200 group-hover:text-teal-600 dark:group-hover:text-teal-300">
-            {project.title}
-          </h3>
-          <p className="text-sm leading-relaxed text-[var(--text-muted)]">{project.description}</p>
-        </div>
-
-        <ul className="mb-5 flex-1 space-y-1">
-          {project.highlights.slice(0, 3).map((h) => (
-            <li key={h} className="flex items-start gap-2 text-xs text-[var(--text-subtle)]">
-              <span className="mt-0.5 shrink-0 text-teal-400">▸</span>
-              {h}
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex flex-wrap gap-1.5">
-          {project.tech.map((t) => (
-            <span
-              key={t}
-              className={`rounded-full border px-2 py-0.5 text-xs font-medium ${getTechColor(t)}`}
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-      </motion.div>
-    </motion.div>
-  );
-}
+const getTechColor = (tech: string) =>
+  techColors[tech] ?? 'border-[var(--border)] bg-[var(--surface-hover)] text-[var(--text-subtle)]';
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState('All');
-  const headerRef = useRef(null);
-  const headerInView = useInView(headerRef, { once: true, margin: '-80px' });
 
   const filtered =
     activeCategory === 'All' ? projects : projects.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="projects" className="px-6 py-24">
+    <section id="projects" className="relative px-6 py-24 sm:py-28">
       <div className="mx-auto max-w-6xl">
-        <motion.div
-          ref={headerRef}
-          initial={{ opacity: 0, y: 30 }}
-          animate={headerInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="mb-12 text-center"
-        >
-          <span className="text-sm font-semibold tracking-widest text-teal-600 dark:text-teal-400 uppercase">
-            Portfolio
-          </span>
-          <h2 className="mt-2 mb-4 text-4xl font-bold text-[var(--text)]">Projects</h2>
-          <p className="mx-auto max-w-xl text-[var(--text-subtle)]">
-            A collection of React and Vue applications showcasing full-stack and frontend expertise.
-          </p>
-        </motion.div>
+        <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <SectionHeading
+            align="left"
+            eyebrow="Selected work"
+            title={
+              <>
+                Things I&apos;ve <span className="text-gradient">built</span>.
+              </>
+            }
+            description="Production platforms and side projects — from CNN-powered inspection to full-stack apps that handle real money and real users."
+          />
+          <Reveal delay={0.1}>
+            <div className="no-scrollbar flex max-w-full gap-1.5 overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1.5 lg:flex-wrap">
+              {projectCategories.map((category) => (
+                <button
+                  key={category}
+                  onClick={() => setActiveCategory(category)}
+                  className={`relative shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
+                    activeCategory === category
+                      ? 'text-[var(--bg)]'
+                      : 'text-[var(--text-subtle)] hover:text-[var(--text)]'
+                  }`}
+                >
+                  {activeCategory === category && (
+                    <motion.span
+                      layoutId="project-filter"
+                      className="absolute inset-0 rounded-lg bg-[var(--text)]"
+                      transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+                    />
+                  )}
+                  <span className="relative z-10">{category}</span>
+                </button>
+              ))}
+            </div>
+          </Reveal>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={headerInView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.2, duration: 0.5 }}
-          className="mb-10 flex items-center justify-center gap-2"
-        >
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 ${
-                activeCategory === cat
-                  ? 'bg-teal-600 text-white'
-                  : 'border border-[var(--border)] text-[var(--text-muted)] hover:border-teal-500/30 hover:text-[var(--text)]'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </motion.div>
+        <motion.div layout className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((project, index) => (
+              <motion.article
+                key={project.id}
+                layout
+                initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.35, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -5 }}
+                className={`card card-glow group flex flex-col rounded-2xl p-6 ${
+                  project.id === 'ai-validator'
+                    ? 'lg:col-span-full lg:p-8'
+                    : project.featured
+                      ? 'lg:col-span-2'
+                      : ''
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[10px] text-[var(--text-faint)]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="h-px w-4 bg-[var(--border-strong)]" />
+                  <span className="font-mono text-[10px] tracking-[0.16em] text-[var(--accent)] uppercase">
+                    {project.category}
+                  </span>
+                </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeCategory}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            {filtered.map((project, i) => (
-              <ProjectCard key={project.id} project={project} index={i} />
+                {project.id === 'ai-validator' ? (
+                  <div className="mt-4 grid flex-1 gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
+                    <div className="flex flex-col">
+                      <h3 className="text-2xl font-semibold tracking-tight text-[var(--text)] transition-colors group-hover:text-[var(--accent)]">
+                        {project.title}
+                      </h3>
+                      <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--text-subtle)]">
+                        {project.description}
+                      </p>
+                      <p className="mt-auto pt-5 text-[11px] text-[var(--text-faint)]">
+                        {project.role}
+                      </p>
+                    </div>
+                    <div className="flex flex-col lg:border-l lg:border-[var(--border)] lg:pl-10">
+                      <ul className="space-y-2">
+                        {project.highlights.map((highlight) => (
+                          <li
+                            key={highlight}
+                            className="flex items-start gap-2 text-xs leading-relaxed text-[var(--text-subtle)]"
+                          >
+                            <span className="mt-[6px] h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
+                            {highlight}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
+                        {project.tech.map((tech) => (
+                          <span
+                            key={tech}
+                            className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-medium ${getTechColor(tech)}`}
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <h3 className="mt-4 text-xl font-semibold tracking-tight text-[var(--text)] transition-colors group-hover:text-[var(--accent)]">
+                      {project.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-subtle)]">
+                      {project.description}
+                    </p>
+
+                    <ul className="mt-4 space-y-1.5">
+                      {project.highlights.slice(0, 3).map((highlight) => (
+                        <li
+                          key={highlight}
+                          className="flex items-start gap-2 text-xs leading-relaxed text-[var(--text-subtle)]"
+                        >
+                          <span className="mt-[6px] h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
+                          {highlight}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
+                      {project.tech.map((tech) => (
+                        <span
+                          key={tech}
+                          className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-medium ${getTechColor(tech)}`}
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <p className="mt-4 border-t border-[var(--border)] pt-3 text-[11px] text-[var(--text-faint)]">
+                      {project.role}
+                    </p>
+                  </>
+                )}
+              </motion.article>
             ))}
-          </motion.div>
-        </AnimatePresence>
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );
