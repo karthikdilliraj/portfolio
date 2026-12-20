@@ -19,19 +19,14 @@ function ExperienceItem({ exp, index }: { exp: ExperienceType; index: number }) 
       className="relative pb-10 pl-10 last:pb-0 sm:pl-14"
     >
       <div className="absolute top-2 left-0 flex h-6 w-6 items-center justify-center">
-        {exp.current && (
-          <span className="absolute h-6 w-6 animate-ping rounded-full bg-[var(--accent)]/25" />
-        )}
         <span
           className={`relative h-3 w-3 rounded-full border-2 border-[var(--bg)] ${
-            exp.current
-              ? 'bg-[var(--accent)] shadow-[0_0_18px_var(--accent)]'
-              : 'bg-[var(--text-faint)]'
+            exp.current ? 'bg-[var(--accent)]' : 'bg-[var(--text-faint)]'
           }`}
         />
       </div>
 
-      <div className="card card-glow rounded-2xl p-6 sm:p-7">
+      <div className="card rounded-2xl p-6 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] text-[var(--accent)]">
@@ -53,8 +48,8 @@ function ExperienceItem({ exp, index }: { exp: ExperienceType; index: number }) 
           </div>
           <div className="flex items-center gap-2">
             {exp.current && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--accent-soft)] px-2.5 py-1 text-[10px] font-medium text-[var(--accent)]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
                 Current
               </span>
             )}
@@ -109,7 +104,7 @@ export default function Experience() {
             eyebrow="Career"
             title={
               <>
-                Seven years of <span className="text-gradient">shipping</span>.
+                Seven years of <span className="text-accent">shipping</span>.
               </>
             }
             description="Backend systems, distributed APIs, payments, and now computer vision — each role adding a layer to how I build software."
@@ -132,7 +127,7 @@ export default function Experience() {
           <div className="absolute top-0 bottom-0 left-3 w-px bg-[var(--border)] sm:left-[11px]" />
           <motion.div
             style={{ scaleY }}
-            className="absolute top-0 bottom-0 left-3 w-px origin-top bg-gradient-to-b from-[var(--accent-2)] via-[var(--accent)] to-[var(--accent-3)] sm:left-[11px]"
+            className="absolute top-0 bottom-0 left-3 w-px origin-top bg-[var(--accent)] sm:left-[11px]"
           />
           <div className="space-y-0">
             {experience.map((exp, i) => (

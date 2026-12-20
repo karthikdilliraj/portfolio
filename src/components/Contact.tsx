@@ -18,30 +18,16 @@ export default function Contact() {
       <div className="mx-auto max-w-5xl">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] px-6 py-12 backdrop-blur-xl sm:px-12 sm:py-16">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-32 left-1/2 h-72 w-[36rem] -translate-x-1/2 rounded-full blur-3xl"
-              style={{
-                background:
-                  'radial-gradient(circle, var(--glow-1), var(--glow-3) 55%, transparent 70%)',
-              }}
-            />
-            <div
-              aria-hidden="true"
-              className="bg-grid pointer-events-none absolute inset-0 opacity-40"
-            />
-
             <div className="relative">
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--accent-soft)] px-3 py-1.5 text-[11px] font-medium text-[var(--accent)]">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
                 </span>
                 {personal.availability}
               </span>
 
               <h2 className="mt-5 max-w-xl text-3xl font-semibold tracking-tight text-balance text-[var(--text)] sm:text-4xl md:text-[2.75rem] md:leading-[1.1]">
-                Let&apos;s build something <span className="text-gradient">intelligent</span>.
+                Let&apos;s build something <span className="text-accent">intelligent</span>.
               </h2>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--text-subtle)] sm:text-base">
                 I&apos;m open to senior full-stack and applied AI/ML roles in Ottawa or remote.

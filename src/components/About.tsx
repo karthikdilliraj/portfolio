@@ -27,7 +27,7 @@ export default function About() {
           eyebrow="About"
           title={
             <>
-              From resilient backends to <span className="text-gradient">applied AI</span>.
+              From resilient backends to <span className="text-accent">applied AI</span>.
             </>
           }
           description="Seven years of shipping software that has to stay up — now pointed at making computer vision useful in the real world."
@@ -71,7 +71,7 @@ export default function About() {
                 const Icon = iconMap[area.icon as keyof typeof iconMap];
                 return (
                   <Reveal key={area.title} delay={0.1 + i * 0.06} className="h-full">
-                    <div className="card card-glow h-full rounded-2xl p-4">
+                    <div className="card h-full rounded-2xl p-4">
                       <span className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--accent)]/20 bg-[var(--accent-soft)] text-[var(--accent)]">
                         <Icon size={15} />
                       </span>
@@ -88,7 +88,7 @@ export default function About() {
 
           <Reveal delay={0.15}>
             <div className="space-y-4">
-              <div className="card card-glow rounded-2xl p-6">
+              <div className="card rounded-2xl p-6">
                 <div className="mb-5 flex items-center justify-between">
                   <h3 className="text-sm font-semibold tracking-wide text-[var(--text)]">
                     At a glance
@@ -114,7 +114,7 @@ export default function About() {
                   ))}
                 </dl>
                 <div className="mt-5 flex items-center gap-2 border-t border-[var(--border)] pt-4">
-                  <ShieldCheck size={14} className="text-emerald-500" />
+                  <ShieldCheck size={14} className="text-[var(--accent)]" />
                   <span className="text-xs text-[var(--text-subtle)]">
                     Permanent Resident · available in Canada
                   </span>

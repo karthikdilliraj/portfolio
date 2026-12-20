@@ -57,10 +57,9 @@ export default function Hero() {
       <div className="relative mx-auto grid w-full max-w-6xl gap-16 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-10">
         <motion.div variants={container} initial="hidden" animate="show" className="max-w-2xl">
           <motion.div variants={item} className="mb-6 flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-medium text-[var(--accent)]">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent)]" />
               </span>
               {personal.availability}
             </span>
@@ -83,7 +82,7 @@ export default function Hero() {
           >
             {personal.firstName}
             <br />
-            <span className="text-gradient">{personal.lastName}</span>
+            <span className="text-accent">{personal.lastName}</span>
           </motion.h1>
 
           <motion.p

@@ -33,7 +33,7 @@ export default function Skills() {
           eyebrow="Toolbox"
           title={
             <>
-              The stack behind the <span className="text-gradient">work</span>.
+              The stack behind the <span className="text-accent">work</span>.
             </>
           }
           description="A pragmatic mix of languages, ML tooling, and platform engineering — chosen for what a problem actually needs."
@@ -66,7 +66,7 @@ export default function Skills() {
               <motion.div
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.25 }}
-                className="card card-glow h-full rounded-2xl p-5 sm:p-6"
+                className="card h-full rounded-2xl p-5 sm:p-6"
               >
                 <div className="mb-5 flex items-start justify-between">
                   <div className="flex items-center gap-3">
@@ -114,7 +114,7 @@ export default function Skills() {
                 inspection.
               </p>
             </div>
-            <div className="card card-sheen relative overflow-hidden rounded-2xl p-6">
+            <div className="card relative overflow-hidden rounded-2xl p-6">
               <p className="font-mono text-[10px] tracking-[0.2em] text-[var(--text-subtle)] uppercase">
                 Also comfortable with
               </p>

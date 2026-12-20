@@ -4,27 +4,6 @@ import { projectCategories, projects } from '../data/portfolio';
 import SectionHeading from './ui/SectionHeading';
 import Reveal from './ui/Reveal';
 
-const techColors: Record<string, string> = {
-  Python: 'border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-300',
-  PyTorch: 'border-orange-500/25 bg-orange-500/10 text-orange-700 dark:text-orange-300',
-  anomalib: 'border-rose-500/25 bg-rose-500/10 text-rose-700 dark:text-rose-300',
-  'C#/.NET': 'border-violet-500/25 bg-violet-500/10 text-violet-700 dark:text-violet-300',
-  CUDA: 'border-lime-500/25 bg-lime-500/10 text-lime-700 dark:text-lime-300',
-  React: 'border-cyan-500/25 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300',
-  'Vue 3': 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-  TypeScript: 'border-blue-500/25 bg-blue-500/10 text-blue-700 dark:text-blue-300',
-  'Node.js': 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-  GraphQL: 'border-pink-500/25 bg-pink-500/10 text-pink-700 dark:text-pink-300',
-  PostgreSQL: 'border-sky-500/25 bg-sky-500/10 text-sky-700 dark:text-sky-300',
-  Redis: 'border-red-500/25 bg-red-500/10 text-red-700 dark:text-red-300',
-  Docker: 'border-blue-600/25 bg-blue-600/10 text-blue-700 dark:text-blue-300',
-  'Tailwind CSS': 'border-teal-500/25 bg-teal-500/10 text-teal-700 dark:text-teal-300',
-  'Framer Motion': 'border-purple-500/25 bg-purple-500/10 text-purple-700 dark:text-purple-300',
-};
-
-const getTechColor = (tech: string) =>
-  techColors[tech] ?? 'border-[var(--border)] bg-[var(--surface-hover)] text-[var(--text-subtle)]';
-
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState('All');
 
@@ -40,7 +19,7 @@ export default function Projects() {
             eyebrow="Selected work"
             title={
               <>
-                Things I&apos;ve <span className="text-gradient">built</span>.
+                Things I&apos;ve <span className="text-accent">built</span>.
               </>
             }
             description="Production platforms and side projects — from CNN-powered inspection to full-stack apps that handle real money and real users."
@@ -81,8 +60,8 @@ export default function Projects() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.35, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={{ y: -5 }}
-                className={`card card-glow group flex flex-col rounded-2xl p-6 ${
+                whileHover={{ y: -2 }}
+                className={`card group flex flex-col rounded-2xl p-6 ${
                   project.id === 'ai-validator'
                     ? 'lg:col-span-full lg:p-8'
                     : project.featured
@@ -91,10 +70,6 @@ export default function Projects() {
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[10px] text-[var(--text-faint)]">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className="h-px w-4 bg-[var(--border-strong)]" />
                   <span className="font-mono text-[10px] tracking-[0.16em] text-[var(--accent)] uppercase">
                     {project.category}
                   </span>
@@ -127,10 +102,7 @@ export default function Projects() {
                       </ul>
                       <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
                         {project.tech.map((tech) => (
-                          <span
-                            key={tech}
-                            className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-medium ${getTechColor(tech)}`}
-                          >
+                          <span key={tech} className="chip">
                             {tech}
                           </span>
                         ))}
@@ -160,10 +132,7 @@ export default function Projects() {
 
                     <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
                       {project.tech.map((tech) => (
-                        <span
-                          key={tech}
-                          className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-medium ${getTechColor(tech)}`}
-                        >
+                        <span key={tech} className="chip">
                           {tech}
                         </span>
                       ))}
